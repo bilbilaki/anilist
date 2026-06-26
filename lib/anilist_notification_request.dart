@@ -1,4 +1,5 @@
 import 'package:anilist/anilist_request.dart';
+import 'package:anilist/anilist_select.dart';
 import 'package:anilist/anilist_utils.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:dio/dio.dart';
@@ -40,10 +41,13 @@ class AnilistNotificationRequest extends AnilistNotificationSelect
 
   Future<List<AnilistNotification>> fetch({bool resetCount = false}) async {
     var vars = <String, dynamic>{'resetNotificationCount': resetCount};
+    // Clamp perPage to AniList API max (50) for Page queries; page >=1.
+    final safePage = page < 1 ? 1 : page;
+    final safePerPage = perPage.clamp(1, AnilistSelect.maxPerPage);
     var response = await client.post('', data: {
       "query": '''
       query(\$resetNotificationCount: Boolean) {
-        Page(page: $page, perPage: $perPage) {
+        Page(page: $safePage, perPage: $safePerPage) {
           pageInfo { total currentPage lastPage hasNextPage perPage }
           notifications(resetNotificationCount: \$resetNotificationCount) {
             ${elements.isNotEmpty ? elements : 'id type createdAt context'}

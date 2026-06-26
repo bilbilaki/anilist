@@ -1,4 +1,5 @@
 import 'package:anilist/anilist_utils.dart';
+import 'package:anilist/anilist_select.dart';
 import 'package:dio/dio.dart';
 import 'package:meta/meta.dart';
 
@@ -18,10 +19,13 @@ class AnilistFollowRequest {
   String get name => 'Following';
 
   Future<List<AnilistUser>> fetchFollowing(int userId, {int perPage = 50, int page = 1}) async {
+    // Clamp to AniList API max perPage (50) for Page queries.
+    final safePerPage = perPage.clamp(1, AnilistSelect.maxPerPage);
+    final safePage = page < 1 ? 1 : page;
     var response = await client.post('', data: {
       "query": '''
       query(\$userId: Int!) {
-        Page(page: $page, perPage: $perPage) {
+        Page(page: $safePage, perPage: $safePerPage) {
           following(userId: \$userId) {
             id name avatar { large medium }
           }
@@ -36,10 +40,13 @@ class AnilistFollowRequest {
   }
 
   Future<List<AnilistUser>> fetchFollowers(int userId, {int perPage = 50, int page = 1}) async {
+    // Clamp to AniList API max perPage (50) for Page queries.
+    final safePerPage = perPage.clamp(1, AnilistSelect.maxPerPage);
+    final safePage = page < 1 ? 1 : page;
     var response = await client.post('', data: {
       "query": '''
       query(\$userId: Int!) {
-        Page(page: $page, perPage: $perPage) {
+        Page(page: $safePage, perPage: $safePerPage) {
           followers(userId: \$userId) {
             id name avatar { large medium }
           }

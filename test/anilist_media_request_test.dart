@@ -43,7 +43,7 @@ void main() {
       ..withCharcters(AnilistSubquery(charSelect, perPage: 5))
       ..withStaff(AnilistSubquery(staffSelect, perPage: 5));
     var media = await request.byId(53390);
-
+    print(media.toString());
     expect(media.id, equals(53390));
     expect(media.idMal, equals(23390));
     expect(media.title?.english, equals('Attack on Titan'));
@@ -79,8 +79,10 @@ void main() {
     request.querySearch('attack on titan');
     var result = await request.list(10, 1);
     expect(result.results, hasLength(10));
-    expect(result.results?.first.title?.english?.toLowerCase(),
-        contains('attack'));
+    expect(
+      result.results?.first.title?.english?.toLowerCase(),
+      contains('attack'),
+    );
   });
 
   test('request media query list', () async {
@@ -107,7 +109,9 @@ void main() {
     var result = await request.list(10, 1);
     expect(result.results, hasLength(10));
     expect(
-        result.results!.every((m) => m.type == AnilistMediaType.MANGA), isTrue);
+      result.results!.every((m) => m.type == AnilistMediaType.MANGA),
+      isTrue,
+    );
   });
 
   test('request media query sort', () async {
@@ -159,7 +163,7 @@ void main() {
       ..withImage()
       ..querySearch('akira');
 
-    var staffs = await request.list(100, 1);
+    var staffs = await request.list(50, 1);
     expect(staffs.results?.first.name?.first, equals('Akira'));
   });
 
@@ -168,7 +172,14 @@ void main() {
       ..queryId(1)
       ..queryIsAdult(false)
       ..queryCountryOfOrigin('JP')
-      ..queryStartDate(AnilistDate((b) => b..year = 2020..month = 10..day = 15))
+      ..queryStartDate(
+        AnilistDate(
+          (b) => b
+            ..year = 2020
+            ..month = 10
+            ..day = 15,
+        ),
+      )
       ..queryFormat_in([AnilistMediaFormat.MOVIE, AnilistMediaFormat.OVA])
       ..queryIdMal_in([123, 456]);
 

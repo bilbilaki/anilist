@@ -7,8 +7,17 @@ class AnilistSelect {
   Map<String, dynamic> whereArguments = <String, dynamic>{};
   Map<String, dynamic> pageArguments = <String, dynamic>{};
 
-  int page = 1;
-  int perPage = 10;
+  /// Maximum allowed value for `perPage` in top-level Page queries.
+  /// The AniList API enforces a hard limit of 50 for paginated list results.
+  static const int maxPerPage = 50;
+
+  int _page = 1;
+  int get page => _page;
+  set page(int value) => _page = value < 1 ? 1 : value;
+
+  int _perPage = 10;
+  int get perPage => _perPage;
+  set perPage(int value) => _perPage = value.clamp(1, maxPerPage);
 
   String get name => "select";
 

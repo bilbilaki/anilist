@@ -6,8 +6,12 @@ import 'package:meta/meta.dart';
 import 'anilist_utils.dart';
 
 abstract mixin class AnilistRequest<T> {
-  int page = 1;
-  int perPage = 10;
+  // page/perPage come from AnilistSelect (via the concrete subclass that extends *Select).
+  // We declare them here so the mixin can read/write; the Select implementation provides clamping.
+  int get page;
+  set page(int value);
+  int get perPage;
+  set perPage(int value);
 
   Dio? _client;
 
@@ -23,6 +27,8 @@ abstract mixin class AnilistRequest<T> {
 
   @protected
   Future<AnilistQueryResult<T>> listRequest(int perPage, int page) async {
+    // Setting page/perPage goes through AnilistSelect setters which clamp perPage to [1, maxPerPage].
+    // This enforces the AniList API hard limit of 50 for top-level Page queries.
     this.page = page;
     this.perPage = perPage;
     var response = await client.post('', data: {
