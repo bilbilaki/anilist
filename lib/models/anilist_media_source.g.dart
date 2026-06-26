@@ -8,10 +8,12 @@ part of 'anilist_media_source.dart';
 
 const AnilistMediaSource _$original = const AnilistMediaSource._('ORIGINAL');
 const AnilistMediaSource _$manga = const AnilistMediaSource._('MANGA');
-const AnilistMediaSource _$lightnovel =
-    const AnilistMediaSource._('LIGHT_NOVEL');
-const AnilistMediaSource _$visualnovel =
-    const AnilistMediaSource._('VISUAL_NOVEL');
+const AnilistMediaSource _$lightnovel = const AnilistMediaSource._(
+  'LIGHT_NOVEL',
+);
+const AnilistMediaSource _$visualnovel = const AnilistMediaSource._(
+  'VISUAL_NOVEL',
+);
 const AnilistMediaSource _$videogame = const AnilistMediaSource._('VIDEO_GAME');
 const AnilistMediaSource _$other = const AnilistMediaSource._('OTHER');
 const AnilistMediaSource _$novel = const AnilistMediaSource._('NOVEL');
@@ -39,25 +41,25 @@ AnilistMediaSource _$valueOf(String name) {
     case 'ANIME':
       return _$anime;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
 final BuiltSet<AnilistMediaSource> _$values =
-    new BuiltSet<AnilistMediaSource>(const <AnilistMediaSource>[
-  _$original,
-  _$manga,
-  _$lightnovel,
-  _$visualnovel,
-  _$videogame,
-  _$other,
-  _$novel,
-  _$doujinishi,
-  _$anime,
-]);
+    BuiltSet<AnilistMediaSource>(const <AnilistMediaSource>[
+      _$original,
+      _$manga,
+      _$lightnovel,
+      _$visualnovel,
+      _$videogame,
+      _$other,
+      _$novel,
+      _$doujinishi,
+      _$anime,
+    ]);
 
 Serializer<AnilistMediaSource> _$anilistMediaSourceSerializer =
-    new _$AnilistMediaSourceSerializer();
+    _$AnilistMediaSourceSerializer();
 
 class _$AnilistMediaSourceSerializer
     implements PrimitiveSerializer<AnilistMediaSource> {
@@ -67,14 +69,18 @@ class _$AnilistMediaSourceSerializer
   final String wireName = 'AnilistMediaSource';
 
   @override
-  Object serialize(Serializers serializers, AnilistMediaSource object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    AnilistMediaSource object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  AnilistMediaSource deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      AnilistMediaSource.valueOf(serialized as String);
+  AnilistMediaSource deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => AnilistMediaSource.valueOf(serialized as String);
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

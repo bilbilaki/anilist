@@ -1,19 +1,16 @@
+import 'package:anilist/anilist_utils.dart';
 import 'package:dio/dio.dart';
 
 import 'anilist_request.dart';
 import 'models/models.dart';
 
 class AnilistCharacterRequest extends AnilistCharacterSelect
-    with AnilistRequest {
-  Dio client;
-
-  AnilistCharacterRequest({Dio? client})
-      : client =
-            client ?? Dio(BaseOptions(baseUrl: 'https://graphql.anilist.co')) {
+    with AnilistRequest<AnilistCharacter> {
+  AnilistCharacterRequest({Dio? client}) {
+    if (client != null) this.client = client;
     arguments['id'] = null;
   }
-  AnilistCharacterRequest.fromArguments(Map<String, dynamic> withArguments)
-      : client = Dio(BaseOptions(baseUrl: 'https://graphql.anilist.co')) {
+  AnilistCharacterRequest.fromArguments(Map<String, dynamic> withArguments) {
     super.arguments = withArguments;
   }
 
@@ -27,12 +24,14 @@ class AnilistCharacterRequest extends AnilistCharacterSelect
       "query": query,
       "variables": {'id': id}
     });
-    var char = response.data['data']['Character'];
-    return AnilistCharacter.fromJson(char);
+    checkGraphQLErrors(response.data);
+    var char = response.data['data']?['Character'];
+    if (char == null) throw AnilistGraphQLError('Character not found');
+    return AnilistCharacter.fromJson(Map<String, dynamic>.from(char));
   }
 
   Future<AnilistQueryResult<AnilistCharacter>> list(
       int perPage, int page) async {
-    return listRequest<AnilistCharacter>(perPage, page);
+    return listRequest(perPage, page);
   }
 }

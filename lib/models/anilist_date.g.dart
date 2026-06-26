@@ -6,7 +6,7 @@ part of 'anilist_date.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<AnilistDate> _$anilistDateSerializer = new _$AnilistDateSerializer();
+Serializer<AnilistDate> _$anilistDateSerializer = _$AnilistDateSerializer();
 
 class _$AnilistDateSerializer implements StructuredSerializer<AnilistDate> {
   @override
@@ -15,8 +15,11 @@ class _$AnilistDateSerializer implements StructuredSerializer<AnilistDate> {
   final String wireName = 'AnilistDate';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, AnilistDate object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    AnilistDate object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[];
     Object? value;
     value = object.year;
@@ -41,27 +44,33 @@ class _$AnilistDateSerializer implements StructuredSerializer<AnilistDate> {
   }
 
   @override
-  AnilistDate deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AnilistDateBuilder();
+  AnilistDate deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AnilistDateBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
-      final key = iterator.current as String;
+      final key = iterator.current! as String;
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
         case 'year':
-          result.year = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.year =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'month':
-          result.month = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.month =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'day':
-          result.day = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.day =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
       }
     }
@@ -79,16 +88,15 @@ class _$AnilistDate extends AnilistDate {
   final int? day;
 
   factory _$AnilistDate([void Function(AnilistDateBuilder)? updates]) =>
-      (new AnilistDateBuilder()..update(updates)).build();
+      (AnilistDateBuilder()..update(updates))._build();
 
   _$AnilistDate._({this.year, this.month, this.day}) : super._();
-
   @override
   AnilistDate rebuild(void Function(AnilistDateBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  AnilistDateBuilder toBuilder() => new AnilistDateBuilder()..replace(this);
+  AnilistDateBuilder toBuilder() => AnilistDateBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -101,12 +109,17 @@ class _$AnilistDate extends AnilistDate {
 
   @override
   int get hashCode {
-    return $jf($jc($jc($jc(0, year.hashCode), month.hashCode), day.hashCode));
+    var _$hash = 0;
+    _$hash = $jc(_$hash, year.hashCode);
+    _$hash = $jc(_$hash, month.hashCode);
+    _$hash = $jc(_$hash, day.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
   }
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper('AnilistDate')
+    return (newBuiltValueToStringHelper(r'AnilistDate')
           ..add('year', year)
           ..add('month', month)
           ..add('day', day))
@@ -144,7 +157,6 @@ class AnilistDateBuilder implements Builder<AnilistDate, AnilistDateBuilder> {
 
   @override
   void replace(AnilistDate other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$AnilistDate;
   }
 
@@ -154,12 +166,13 @@ class AnilistDateBuilder implements Builder<AnilistDate, AnilistDateBuilder> {
   }
 
   @override
-  _$AnilistDate build() {
-    final _$result =
-        _$v ?? new _$AnilistDate._(year: year, month: month, day: day);
+  AnilistDate build() => _build();
+
+  _$AnilistDate _build() {
+    final _$result = _$v ?? _$AnilistDate._(year: year, month: month, day: day);
     replace(_$result);
     return _$result;
   }
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

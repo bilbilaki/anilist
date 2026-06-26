@@ -3,19 +3,44 @@ import 'package:built_value/built_value.dart';
 import 'package:meta/meta.dart';
 
 class AnilistSelect {
-  Map<String, dynamic> arguments = Map<String, dynamic>();
-  Map<String, dynamic> whereArguments = Map<String, dynamic>();
-  Map<String, dynamic> pageArguments = Map<String, dynamic>();
+  Map<String, dynamic> arguments = <String, dynamic>{};
+  Map<String, dynamic> whereArguments = <String, dynamic>{};
+  Map<String, dynamic> pageArguments = <String, dynamic>{};
 
   int page = 1;
   int perPage = 10;
 
   String get name => "select";
 
+  static const Map<String, dynamic> argumentDate = {
+    'year': null,
+    'month': null,
+    'day': null,
+  };
+
+  static const Map<String, dynamic> argumentTitle = {
+    'romaji': null,
+    'english': null,
+    'native': null,
+  };
+
+  static const Map<String, dynamic> argumentImage = {
+    'large': null,
+    'medium': null,
+  };
+
+  static const Map<String, dynamic> argumentName = {
+    'first': null,
+    'last': null,
+    'full': null,
+    'native': null,
+    'alternative': null,
+  };
+
   void add(String key, {dynamic subArguments}) => arguments[key] = subArguments;
   void remove(String key) => arguments.remove(key);
   void addSub(String key, String subKey) {
-    arguments.putIfAbsent(key, () => Map<String, String?>());
+    arguments.putIfAbsent(key, () => <String, String?>{});
     arguments[key][subKey] = null;
   }
 
@@ -29,9 +54,27 @@ class AnilistSelect {
     var value = whereArguments[key];
     if (value == null) return '';
     if (value is int || value is double || value is EnumClass) return value;
-    if (value is List<String>) return '[${value.map((e) => '"$e"').join(',')}]';
-    if (value is List<EnumClass>)
-      return '[${value.map((e) => '$e').join(',')}]';
+    if (value is bool) return value.toString();
+    if (value is AnilistDate) {
+      if (value.isEmpty) return '';
+      var yearStr = value.year?.toString() ?? '0000';
+      var monthStr = (value.month ?? 0).toString().padLeft(2, '0');
+      var dayStr = (value.day ?? 0).toString().padLeft(2, '0');
+      return int.tryParse('$yearStr$monthStr$dayStr') ?? '';
+    }
+    if (value is Iterable) {
+      if (value.isEmpty) return '[]';
+      var first = value.first;
+      if (first is int || first is double) {
+        return '[${value.join(',')}]';
+      }
+      if (first is String) {
+        return '[${value.map((e) => '"$e"').join(',')}]';
+      }
+      if (first is EnumClass) {
+        return '[${value.map((e) => '$e').join(',')}]';
+      }
+    }
     return '"$value"';
   }
 
@@ -55,7 +98,7 @@ class AnilistSelect {
     ''';
   }
 
-  String get pageInfo => pageElements.length > 0
+  String get pageInfo => pageElements.isNotEmpty
       ? '''
   pageInfo {
           $pageElements
@@ -80,8 +123,9 @@ class AnilistSelect {
     return arguments.keys.map((k) {
       var value = arguments[k];
       if (value != null) {
-        if (value is Map<String, dynamic>)
+        if (value is Map<String, dynamic>) {
           return '$k {${queryElements(value)}}';
+        }
         if (value is AnilistSubquery) {
           var where = value.select.where;
           where = ', $where';

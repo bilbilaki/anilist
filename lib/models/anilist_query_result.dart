@@ -21,7 +21,7 @@ abstract class AnilistQueryResult<E>
       _$AnilistQueryResult<E>;
 
   static const FullType specifiedType =
-      const FullType(BuiltList, const [const FullType(AnilistQueryResult)]);
+      FullType(BuiltList, [FullType(AnilistQueryResult)]);
   static String jsonListString(BuiltList<AnilistQueryResult> list) =>
       jsonEncode(serializers.serialize(list,
           specifiedType: FullType(AnilistQueryResult)));

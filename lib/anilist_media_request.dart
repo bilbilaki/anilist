@@ -1,20 +1,16 @@
 import 'package:anilist/anilist_request.dart';
+import 'package:anilist/anilist_utils.dart';
 import 'package:dio/dio.dart';
 
 import 'models/models.dart';
 
-class AnilistMediaRequest extends AnilistMediaSelect with AnilistRequest {
-  Dio client;
-
-  AnilistMediaRequest({Dio? client})
-      : client =
-            client ?? Dio(BaseOptions(baseUrl: 'https://graphql.anilist.co')) {
-    this.client =
-        client ?? Dio(BaseOptions(baseUrl: 'https://graphql.anilist.co'));
+class AnilistMediaRequest extends AnilistMediaSelect
+    with AnilistRequest<AnilistMedia> {
+  AnilistMediaRequest({Dio? client}) {
+    if (client != null) this.client = client;
     arguments['id'] = null;
   }
-  AnilistMediaRequest.fromArguments(Map<String, dynamic> withArguments)
-      : client = Dio(BaseOptions(baseUrl: 'https://graphql.anilist.co')) {
+  AnilistMediaRequest.fromArguments(Map<String, dynamic> withArguments) {
     super.arguments = withArguments;
   }
 
@@ -28,11 +24,13 @@ class AnilistMediaRequest extends AnilistMediaSelect with AnilistRequest {
       "query": query,
       "variables": {'id': id}
     });
-    var media = response.data['data']['Media'];
-    return AnilistMedia.fromJson(media);
+    checkGraphQLErrors(response.data);
+    var media = response.data['data']?['Media'];
+    if (media == null) throw AnilistGraphQLError('Media not found');
+    return AnilistMedia.fromJson(Map<String, dynamic>.from(media));
   }
 
   Future<AnilistQueryResult<AnilistMedia>> list(int perPage, int page) async {
-    return listRequest<AnilistMedia>(perPage, page);
+    return listRequest(perPage, page);
   }
 }

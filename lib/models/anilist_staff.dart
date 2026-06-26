@@ -20,14 +20,29 @@ abstract class AnilistStaff
   AnilistConnection<AnilistMedia, AnilistMedia>? get staffMedia;
   AnilistConnection<AnilistCharacter, AnilistCharacter>? get characters;
   int? get favourites;
-
-  AnilistStaff._();
+int? get age;
+  String? get bloodType;
+  AnilistDate? get dateOfBirth;
+  AnilistDate? get dateOfDeath;
+  String? get gender;
+  String? get homeTown;
+  bool? get isFavouriteBlocked;
+  String? get languageV2;
+  String? get modNotes;
+  BuiltList<String>? get primaryOccupations;
+  String? get siteUrl;
+  String? get submissionNotes;
+  int? get submissionStatus;
+  // Note: 'submitter' (User type) and 'staff' (Staff type) can be added here if needed in your domain model.
+  int? get updatedAt;
+  BuiltList<int>? get yearsActive;
+    AnilistStaff._();
 
   factory AnilistStaff([void Function(AnilistStaffBuilder) updates]) =
       _$AnilistStaff;
 
   static const FullType specifiedType =
-      const FullType(BuiltList, const [const FullType(AnilistStaff)]);
+      FullType(BuiltList, [FullType(AnilistStaff)]);
   static String jsonListString(BuiltList<AnilistStaff> list) =>
       jsonEncode(serializers.serialize(list, specifiedType: specifiedType));
 

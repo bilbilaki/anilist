@@ -20,13 +20,20 @@ abstract class AnilistCharacter
   String? get siteUrl;
   List<AnilistCharacter>? get medias;
   int? get favourites;
+  String? get age;
+  String? get bloodType;
+  String? get gender;
+  String? get website;
+  String? get modNotes;
+  AnilistDate? get dayOfBirth;
 
   AnilistCharacter._();
   factory AnilistCharacter([void Function(AnilistCharacterBuilder) updates]) =
       _$AnilistCharacter;
 
-  static const FullType specifiedType =
-      const FullType(BuiltList, const [const FullType(AnilistCharacter)]);
+  static const FullType specifiedType = FullType(BuiltList, [
+    FullType(AnilistCharacter),
+  ]);
   static String jsonListString(BuiltList<AnilistCharacter> list) =>
       jsonEncode(serializers.serialize(list, specifiedType: specifiedType));
 

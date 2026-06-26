@@ -40,26 +40,27 @@ AnilistMediaFormat _$valueOf(String name) {
     case 'ONE_SHOT':
       return _$oneshot;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
-final BuiltSet<AnilistMediaFormat> _$values =
-    new BuiltSet<AnilistMediaFormat>(const <AnilistMediaFormat>[
-  _$tv,
-  _$tvshort,
-  _$movie,
-  _$special,
-  _$ova,
-  _$ona,
-  _$music,
-  _$manga,
-  _$novel,
-  _$oneshot,
-]);
+final BuiltSet<AnilistMediaFormat> _$values = BuiltSet<AnilistMediaFormat>(
+  const <AnilistMediaFormat>[
+    _$tv,
+    _$tvshort,
+    _$movie,
+    _$special,
+    _$ova,
+    _$ona,
+    _$music,
+    _$manga,
+    _$novel,
+    _$oneshot,
+  ],
+);
 
 Serializer<AnilistMediaFormat> _$anilistMediaFormatSerializer =
-    new _$AnilistMediaFormatSerializer();
+    _$AnilistMediaFormatSerializer();
 
 class _$AnilistMediaFormatSerializer
     implements PrimitiveSerializer<AnilistMediaFormat> {
@@ -69,14 +70,18 @@ class _$AnilistMediaFormatSerializer
   final String wireName = 'AnilistMediaFormat';
 
   @override
-  Object serialize(Serializers serializers, AnilistMediaFormat object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    AnilistMediaFormat object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  AnilistMediaFormat deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      AnilistMediaFormat.valueOf(serialized as String);
+  AnilistMediaFormat deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => AnilistMediaFormat.valueOf(serialized as String);
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

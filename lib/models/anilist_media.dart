@@ -49,7 +49,7 @@ abstract class AnilistMedia
   AnilistConnection<AnilistStaff, AnilistStaff>? get staff;
 
   static const FullType specifiedType =
-      const FullType(BuiltList, const [const FullType(AnilistMedia)]);
+      FullType(BuiltList, [FullType(AnilistMedia)]);
   static String jsonListString(BuiltList<AnilistMedia> list) =>
       jsonEncode(serializers.serialize(list, specifiedType: specifiedType));
 

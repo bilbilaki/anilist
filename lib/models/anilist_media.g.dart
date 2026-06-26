@@ -6,8 +6,7 @@ part of 'anilist_media.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<AnilistMedia> _$anilistMediaSerializer =
-    new _$AnilistMediaSerializer();
+Serializer<AnilistMedia> _$anilistMediaSerializer = _$AnilistMediaSerializer();
 
 class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
   @override
@@ -16,8 +15,11 @@ class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
   final String wireName = 'AnilistMedia';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, AnilistMedia object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    AnilistMedia object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[
       'id',
       serializers.serialize(object.id, specifiedType: const FullType(int)),
@@ -33,57 +35,86 @@ class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
     if (value != null) {
       result
         ..add('title')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistTitle)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistTitle),
+          ),
+        );
     }
     value = object.type;
     if (value != null) {
       result
         ..add('type')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistMediaType)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistMediaType),
+          ),
+        );
     }
     value = object.format;
     if (value != null) {
       result
         ..add('format')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistMediaFormat)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistMediaFormat),
+          ),
+        );
     }
     value = object.status;
     if (value != null) {
       result
         ..add('status')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistMediaStatus)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistMediaStatus),
+          ),
+        );
     }
     value = object.description;
     if (value != null) {
       result
         ..add('description')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.startDate;
     if (value != null) {
       result
         ..add('startDate')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistDate)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistDate),
+          ),
+        );
     }
     value = object.endDate;
     if (value != null) {
       result
         ..add('endDate')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistDate)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistDate),
+          ),
+        );
     }
     value = object.season;
     if (value != null) {
       result
         ..add('season')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistMediaSeason)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistMediaSeason),
+          ),
+        );
     }
     value = object.seasonYear;
     if (value != null) {
@@ -125,36 +156,47 @@ class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
     if (value != null) {
       result
         ..add('countryOfOrigin')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.isLicensed;
     if (value != null) {
       result
         ..add('isLicensed')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
+          serializers.serialize(value, specifiedType: const FullType(bool)),
+        );
     }
     value = object.source;
     if (value != null) {
       result
         ..add('source')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistMediaSource)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistMediaSource),
+          ),
+        );
     }
     value = object.hashtag;
     if (value != null) {
       result
         ..add('hashtag')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.trailer;
     if (value != null) {
       result
         ..add('trailer')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistTrailer)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistTrailer),
+          ),
+        );
     }
     value = object.updatedAt;
     if (value != null) {
@@ -166,31 +208,46 @@ class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
     if (value != null) {
       result
         ..add('coverImage')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(AnilistImage)));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(AnilistImage),
+          ),
+        );
     }
     value = object.bannerImage;
     if (value != null) {
       result
         ..add('bannerImage')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.genres;
     if (value != null) {
       result
         ..add('genres')
-        ..add(serializers.serialize(value,
-            specifiedType:
-                const FullType(BuiltSet, const [const FullType(String)])));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(BuiltSet, const [
+              const FullType(String),
+            ]),
+          ),
+        );
     }
     value = object.synonyms;
     if (value != null) {
       result
         ..add('synonyms')
-        ..add(serializers.serialize(value,
-            specifiedType:
-                const FullType(BuiltSet, const [const FullType(String)])));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(BuiltSet, const [
+              const FullType(String),
+            ]),
+          ),
+        );
     }
     value = object.averageScore;
     if (value != null) {
@@ -215,7 +272,8 @@ class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
       result
         ..add('isLocked')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
+          serializers.serialize(value, specifiedType: const FullType(bool)),
+        );
     }
     value = object.trending;
     if (value != null) {
@@ -233,202 +291,322 @@ class _$AnilistMediaSerializer implements StructuredSerializer<AnilistMedia> {
     if (value != null) {
       result
         ..add('tags')
-        ..add(serializers.serialize(value,
-            specifiedType:
-                const FullType(BuiltList, const [const FullType(AnilistTag)])));
+        ..add(
+          serializers.serialize(
+            value,
+            specifiedType: const FullType(BuiltList, const [
+              const FullType(AnilistTag),
+            ]),
+          ),
+        );
     }
     value = object.characters;
     if (value != null) {
       result
         ..add('characters')
-        ..add(serializers.serialize(value,
+        ..add(
+          serializers.serialize(
+            value,
             specifiedType: const FullType(AnilistConnection, const [
               const FullType(AnilistCharacter),
-              const FullType(AnilistCharacter)
-            ])));
+              const FullType(AnilistCharacter),
+            ]),
+          ),
+        );
     }
     value = object.staff;
     if (value != null) {
       result
         ..add('staff')
-        ..add(serializers.serialize(value,
+        ..add(
+          serializers.serialize(
+            value,
             specifiedType: const FullType(AnilistConnection, const [
               const FullType(AnilistStaff),
-              const FullType(AnilistStaff)
-            ])));
+              const FullType(AnilistStaff),
+            ]),
+          ),
+        );
     }
     return result;
   }
 
   @override
   AnilistMedia deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AnilistMediaBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AnilistMediaBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
-      final key = iterator.current as String;
+      final key = iterator.current! as String;
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.id =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(int),
+                  )!
+                  as int;
           break;
         case 'idMal':
-          result.idMal = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.idMal =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'title':
-          result.title.replace(serializers.deserialize(value,
-              specifiedType: const FullType(AnilistTitle))! as AnilistTitle);
+          result.title.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistTitle),
+                )!
+                as AnilistTitle,
+          );
           break;
         case 'type':
-          result.type = serializers.deserialize(value,
-                  specifiedType: const FullType(AnilistMediaType))
-              as AnilistMediaType;
+          result.type =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(AnilistMediaType),
+                  )
+                  as AnilistMediaType?;
           break;
         case 'format':
-          result.format = serializers.deserialize(value,
-                  specifiedType: const FullType(AnilistMediaFormat))
-              as AnilistMediaFormat;
+          result.format =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(AnilistMediaFormat),
+                  )
+                  as AnilistMediaFormat?;
           break;
         case 'status':
-          result.status = serializers.deserialize(value,
-                  specifiedType: const FullType(AnilistMediaStatus))
-              as AnilistMediaStatus;
+          result.status =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(AnilistMediaStatus),
+                  )
+                  as AnilistMediaStatus?;
           break;
         case 'description':
-          result.description = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.description =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'startDate':
-          result.startDate.replace(serializers.deserialize(value,
-              specifiedType: const FullType(AnilistDate))! as AnilistDate);
+          result.startDate.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistDate),
+                )!
+                as AnilistDate,
+          );
           break;
         case 'endDate':
-          result.endDate.replace(serializers.deserialize(value,
-              specifiedType: const FullType(AnilistDate))! as AnilistDate);
+          result.endDate.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistDate),
+                )!
+                as AnilistDate,
+          );
           break;
         case 'season':
-          result.season = serializers.deserialize(value,
-                  specifiedType: const FullType(AnilistMediaSeason))
-              as AnilistMediaSeason;
+          result.season =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(AnilistMediaSeason),
+                  )
+                  as AnilistMediaSeason?;
           break;
         case 'seasonYear':
-          result.seasonYear = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.seasonYear =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'seasonInt':
-          result.seasonInt = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.seasonInt =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'episodes':
-          result.episodes = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.episodes =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'duration':
-          result.duration = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.duration =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'chapters':
-          result.chapters = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.chapters =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'volumes':
-          result.volumes = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.volumes =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'countryOfOrigin':
-          result.countryOfOrigin = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.countryOfOrigin =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'isLicensed':
-          result.isLicensed = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool;
+          result.isLicensed =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )
+                  as bool?;
           break;
         case 'source':
-          result.source = serializers.deserialize(value,
-                  specifiedType: const FullType(AnilistMediaSource))
-              as AnilistMediaSource;
+          result.source =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(AnilistMediaSource),
+                  )
+                  as AnilistMediaSource?;
           break;
         case 'hashtag':
-          result.hashtag = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.hashtag =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'trailer':
-          result.trailer.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(AnilistTrailer))!
-              as AnilistTrailer);
+          result.trailer.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistTrailer),
+                )!
+                as AnilistTrailer,
+          );
           break;
         case 'updatedAt':
-          result.updatedAt = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.updatedAt =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'coverImage':
-          result.coverImage.replace(serializers.deserialize(value,
-              specifiedType: const FullType(AnilistImage))! as AnilistImage);
+          result.coverImage.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistImage),
+                )!
+                as AnilistImage,
+          );
           break;
         case 'bannerImage':
-          result.bannerImage = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.bannerImage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'genres':
-          result.genres.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltSet, const [const FullType(String)]))!
-              as BuiltSet<Object>);
+          result.genres.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltSet, const [
+                    const FullType(String),
+                  ]),
+                )!
+                as BuiltSet<Object?>,
+          );
           break;
         case 'synonyms':
-          result.synonyms.replace(serializers.deserialize(value,
-                  specifiedType:
-                      const FullType(BuiltSet, const [const FullType(String)]))!
-              as BuiltSet<Object>);
+          result.synonyms.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltSet, const [
+                    const FullType(String),
+                  ]),
+                )!
+                as BuiltSet<Object?>,
+          );
           break;
         case 'averageScore':
-          result.averageScore = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.averageScore =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'meanScore':
-          result.meanScore = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.meanScore =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'popularity':
-          result.popularity = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.popularity =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'isLocked':
-          result.isLocked = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool;
+          result.isLocked =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )
+                  as bool?;
           break;
         case 'trending':
-          result.trending = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.trending =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'favourites':
-          result.favourites = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.favourites =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'tags':
-          result.tags.replace(serializers.deserialize(value,
-                  specifiedType: const FullType(
-                      BuiltList, const [const FullType(AnilistTag)]))!
-              as BuiltList<Object>);
+          result.tags.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(BuiltList, const [
+                    const FullType(AnilistTag),
+                  ]),
+                )!
+                as BuiltList<Object?>,
+          );
           break;
         case 'characters':
-          result.characters.replace(serializers.deserialize(value,
-              specifiedType: const FullType(AnilistConnection, const [
-                const FullType(AnilistCharacter),
-                const FullType(AnilistCharacter)
-              ]))! as AnilistConnection<AnilistCharacter, AnilistCharacter>);
+          result.characters.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistConnection, const [
+                    const FullType(AnilistCharacter),
+                    const FullType(AnilistCharacter),
+                  ]),
+                )!
+                as AnilistConnection<AnilistCharacter, AnilistCharacter>,
+          );
           break;
         case 'staff':
-          result.staff.replace(serializers.deserialize(value,
-              specifiedType: const FullType(AnilistConnection, const [
-                const FullType(AnilistStaff),
-                const FullType(AnilistStaff)
-              ]))! as AnilistConnection<AnilistStaff, AnilistStaff>);
+          result.staff.replace(
+            serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(AnilistConnection, const [
+                    const FullType(AnilistStaff),
+                    const FullType(AnilistStaff),
+                  ]),
+                )!
+                as AnilistConnection<AnilistStaff, AnilistStaff>,
+          );
           break;
       }
     }
@@ -510,54 +688,51 @@ class _$AnilistMedia extends AnilistMedia {
   final AnilistConnection<AnilistStaff, AnilistStaff>? staff;
 
   factory _$AnilistMedia([void Function(AnilistMediaBuilder)? updates]) =>
-      (new AnilistMediaBuilder()..update(updates)).build();
+      (AnilistMediaBuilder()..update(updates))._build();
 
-  _$AnilistMedia._(
-      {required this.id,
-      this.idMal,
-      this.title,
-      this.type,
-      this.format,
-      this.status,
-      this.description,
-      this.startDate,
-      this.endDate,
-      this.season,
-      this.seasonYear,
-      this.seasonInt,
-      this.episodes,
-      this.duration,
-      this.chapters,
-      this.volumes,
-      this.countryOfOrigin,
-      this.isLicensed,
-      this.source,
-      this.hashtag,
-      this.trailer,
-      this.updatedAt,
-      this.coverImage,
-      this.bannerImage,
-      this.genres,
-      this.synonyms,
-      this.averageScore,
-      this.meanScore,
-      this.popularity,
-      this.isLocked,
-      this.trending,
-      this.favourites,
-      this.tags,
-      this.characters,
-      this.staff})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(id, 'AnilistMedia', 'id');
-  }
-
+  _$AnilistMedia._({
+    required this.id,
+    this.idMal,
+    this.title,
+    this.type,
+    this.format,
+    this.status,
+    this.description,
+    this.startDate,
+    this.endDate,
+    this.season,
+    this.seasonYear,
+    this.seasonInt,
+    this.episodes,
+    this.duration,
+    this.chapters,
+    this.volumes,
+    this.countryOfOrigin,
+    this.isLicensed,
+    this.source,
+    this.hashtag,
+    this.trailer,
+    this.updatedAt,
+    this.coverImage,
+    this.bannerImage,
+    this.genres,
+    this.synonyms,
+    this.averageScore,
+    this.meanScore,
+    this.popularity,
+    this.isLocked,
+    this.trending,
+    this.favourites,
+    this.tags,
+    this.characters,
+    this.staff,
+  }) : super._();
   @override
   AnilistMedia rebuild(void Function(AnilistMediaBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  AnilistMediaBuilder toBuilder() => new AnilistMediaBuilder()..replace(this);
+  AnilistMediaBuilder toBuilder() => AnilistMediaBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -602,49 +777,49 @@ class _$AnilistMedia extends AnilistMedia {
 
   @override
   int get hashCode {
-    return $jf($jc(
-        $jc(
-            $jc(
-                $jc(
-                    $jc(
-                        $jc(
-                            $jc(
-                                $jc(
-                                    $jc(
-                                        $jc(
-                                            $jc(
-                                                $jc(
-                                                    $jc(
-                                                        $jc(
-                                                            $jc(
-                                                                $jc(
-                                                                    $jc(
-                                                                        $jc(
-                                                                            $jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc($jc(0, id.hashCode), idMal.hashCode), title.hashCode), type.hashCode), format.hashCode), status.hashCode), description.hashCode), startDate.hashCode), endDate.hashCode), season.hashCode), seasonYear.hashCode), seasonInt.hashCode), episodes.hashCode), duration.hashCode), chapters.hashCode), volumes.hashCode),
-                                                                                countryOfOrigin.hashCode),
-                                                                            isLicensed.hashCode),
-                                                                        source.hashCode),
-                                                                    hashtag.hashCode),
-                                                                trailer.hashCode),
-                                                            updatedAt.hashCode),
-                                                        coverImage.hashCode),
-                                                    bannerImage.hashCode),
-                                                genres.hashCode),
-                                            synonyms.hashCode),
-                                        averageScore.hashCode),
-                                    meanScore.hashCode),
-                                popularity.hashCode),
-                            isLocked.hashCode),
-                        trending.hashCode),
-                    favourites.hashCode),
-                tags.hashCode),
-            characters.hashCode),
-        staff.hashCode));
+    var _$hash = 0;
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, idMal.hashCode);
+    _$hash = $jc(_$hash, title.hashCode);
+    _$hash = $jc(_$hash, type.hashCode);
+    _$hash = $jc(_$hash, format.hashCode);
+    _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, description.hashCode);
+    _$hash = $jc(_$hash, startDate.hashCode);
+    _$hash = $jc(_$hash, endDate.hashCode);
+    _$hash = $jc(_$hash, season.hashCode);
+    _$hash = $jc(_$hash, seasonYear.hashCode);
+    _$hash = $jc(_$hash, seasonInt.hashCode);
+    _$hash = $jc(_$hash, episodes.hashCode);
+    _$hash = $jc(_$hash, duration.hashCode);
+    _$hash = $jc(_$hash, chapters.hashCode);
+    _$hash = $jc(_$hash, volumes.hashCode);
+    _$hash = $jc(_$hash, countryOfOrigin.hashCode);
+    _$hash = $jc(_$hash, isLicensed.hashCode);
+    _$hash = $jc(_$hash, source.hashCode);
+    _$hash = $jc(_$hash, hashtag.hashCode);
+    _$hash = $jc(_$hash, trailer.hashCode);
+    _$hash = $jc(_$hash, updatedAt.hashCode);
+    _$hash = $jc(_$hash, coverImage.hashCode);
+    _$hash = $jc(_$hash, bannerImage.hashCode);
+    _$hash = $jc(_$hash, genres.hashCode);
+    _$hash = $jc(_$hash, synonyms.hashCode);
+    _$hash = $jc(_$hash, averageScore.hashCode);
+    _$hash = $jc(_$hash, meanScore.hashCode);
+    _$hash = $jc(_$hash, popularity.hashCode);
+    _$hash = $jc(_$hash, isLocked.hashCode);
+    _$hash = $jc(_$hash, trending.hashCode);
+    _$hash = $jc(_$hash, favourites.hashCode);
+    _$hash = $jc(_$hash, tags.hashCode);
+    _$hash = $jc(_$hash, characters.hashCode);
+    _$hash = $jc(_$hash, staff.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
   }
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper('AnilistMedia')
+    return (newBuiltValueToStringHelper(r'AnilistMedia')
           ..add('id', id)
           ..add('idMal', idMal)
           ..add('title', title)
@@ -697,7 +872,7 @@ class AnilistMediaBuilder
   set idMal(int? idMal) => _$this._idMal = idMal;
 
   AnilistTitleBuilder? _title;
-  AnilistTitleBuilder get title => _$this._title ??= new AnilistTitleBuilder();
+  AnilistTitleBuilder get title => _$this._title ??= AnilistTitleBuilder();
   set title(AnilistTitleBuilder? title) => _$this._title = title;
 
   AnilistMediaType? _type;
@@ -718,12 +893,11 @@ class AnilistMediaBuilder
 
   AnilistDateBuilder? _startDate;
   AnilistDateBuilder get startDate =>
-      _$this._startDate ??= new AnilistDateBuilder();
+      _$this._startDate ??= AnilistDateBuilder();
   set startDate(AnilistDateBuilder? startDate) => _$this._startDate = startDate;
 
   AnilistDateBuilder? _endDate;
-  AnilistDateBuilder get endDate =>
-      _$this._endDate ??= new AnilistDateBuilder();
+  AnilistDateBuilder get endDate => _$this._endDate ??= AnilistDateBuilder();
   set endDate(AnilistDateBuilder? endDate) => _$this._endDate = endDate;
 
   AnilistMediaSeason? _season;
@@ -773,7 +947,7 @@ class AnilistMediaBuilder
 
   AnilistTrailerBuilder? _trailer;
   AnilistTrailerBuilder get trailer =>
-      _$this._trailer ??= new AnilistTrailerBuilder();
+      _$this._trailer ??= AnilistTrailerBuilder();
   set trailer(AnilistTrailerBuilder? trailer) => _$this._trailer = trailer;
 
   int? _updatedAt;
@@ -782,7 +956,7 @@ class AnilistMediaBuilder
 
   AnilistImageBuilder? _coverImage;
   AnilistImageBuilder get coverImage =>
-      _$this._coverImage ??= new AnilistImageBuilder();
+      _$this._coverImage ??= AnilistImageBuilder();
   set coverImage(AnilistImageBuilder? coverImage) =>
       _$this._coverImage = coverImage;
 
@@ -791,12 +965,11 @@ class AnilistMediaBuilder
   set bannerImage(String? bannerImage) => _$this._bannerImage = bannerImage;
 
   SetBuilder<String>? _genres;
-  SetBuilder<String> get genres => _$this._genres ??= new SetBuilder<String>();
+  SetBuilder<String> get genres => _$this._genres ??= SetBuilder<String>();
   set genres(SetBuilder<String>? genres) => _$this._genres = genres;
 
   SetBuilder<String>? _synonyms;
-  SetBuilder<String> get synonyms =>
-      _$this._synonyms ??= new SetBuilder<String>();
+  SetBuilder<String> get synonyms => _$this._synonyms ??= SetBuilder<String>();
   set synonyms(SetBuilder<String>? synonyms) => _$this._synonyms = synonyms;
 
   int? _averageScore;
@@ -825,22 +998,20 @@ class AnilistMediaBuilder
 
   ListBuilder<AnilistTag>? _tags;
   ListBuilder<AnilistTag> get tags =>
-      _$this._tags ??= new ListBuilder<AnilistTag>();
+      _$this._tags ??= ListBuilder<AnilistTag>();
   set tags(ListBuilder<AnilistTag>? tags) => _$this._tags = tags;
 
   AnilistConnectionBuilder<AnilistCharacter, AnilistCharacter>? _characters;
   AnilistConnectionBuilder<AnilistCharacter, AnilistCharacter> get characters =>
       _$this._characters ??=
-          new AnilistConnectionBuilder<AnilistCharacter, AnilistCharacter>();
+          AnilistConnectionBuilder<AnilistCharacter, AnilistCharacter>();
   set characters(
-          AnilistConnectionBuilder<AnilistCharacter, AnilistCharacter>?
-              characters) =>
-      _$this._characters = characters;
+    AnilistConnectionBuilder<AnilistCharacter, AnilistCharacter>? characters,
+  ) => _$this._characters = characters;
 
   AnilistConnectionBuilder<AnilistStaff, AnilistStaff>? _staff;
   AnilistConnectionBuilder<AnilistStaff, AnilistStaff> get staff =>
-      _$this._staff ??=
-          new AnilistConnectionBuilder<AnilistStaff, AnilistStaff>();
+      _$this._staff ??= AnilistConnectionBuilder<AnilistStaff, AnilistStaff>();
   set staff(AnilistConnectionBuilder<AnilistStaff, AnilistStaff>? staff) =>
       _$this._staff = staff;
 
@@ -891,7 +1062,6 @@ class AnilistMediaBuilder
 
   @override
   void replace(AnilistMedia other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$AnilistMedia;
   }
 
@@ -901,47 +1071,54 @@ class AnilistMediaBuilder
   }
 
   @override
-  _$AnilistMedia build() {
+  AnilistMedia build() => _build();
+
+  _$AnilistMedia _build() {
     _$AnilistMedia _$result;
     try {
-      _$result = _$v ??
-          new _$AnilistMedia._(
-              id: BuiltValueNullFieldError.checkNotNull(
-                  id, 'AnilistMedia', 'id'),
-              idMal: idMal,
-              title: _title?.build(),
-              type: type,
-              format: format,
-              status: status,
-              description: description,
-              startDate: _startDate?.build(),
-              endDate: _endDate?.build(),
-              season: season,
-              seasonYear: seasonYear,
-              seasonInt: seasonInt,
-              episodes: episodes,
-              duration: duration,
-              chapters: chapters,
-              volumes: volumes,
-              countryOfOrigin: countryOfOrigin,
-              isLicensed: isLicensed,
-              source: source,
-              hashtag: hashtag,
-              trailer: _trailer?.build(),
-              updatedAt: updatedAt,
-              coverImage: _coverImage?.build(),
-              bannerImage: bannerImage,
-              genres: _genres?.build(),
-              synonyms: _synonyms?.build(),
-              averageScore: averageScore,
-              meanScore: meanScore,
-              popularity: popularity,
-              isLocked: isLocked,
-              trending: trending,
-              favourites: favourites,
-              tags: _tags?.build(),
-              characters: _characters?.build(),
-              staff: _staff?.build());
+      _$result =
+          _$v ??
+          _$AnilistMedia._(
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'AnilistMedia',
+              'id',
+            ),
+            idMal: idMal,
+            title: _title?.build(),
+            type: type,
+            format: format,
+            status: status,
+            description: description,
+            startDate: _startDate?.build(),
+            endDate: _endDate?.build(),
+            season: season,
+            seasonYear: seasonYear,
+            seasonInt: seasonInt,
+            episodes: episodes,
+            duration: duration,
+            chapters: chapters,
+            volumes: volumes,
+            countryOfOrigin: countryOfOrigin,
+            isLicensed: isLicensed,
+            source: source,
+            hashtag: hashtag,
+            trailer: _trailer?.build(),
+            updatedAt: updatedAt,
+            coverImage: _coverImage?.build(),
+            bannerImage: bannerImage,
+            genres: _genres?.build(),
+            synonyms: _synonyms?.build(),
+            averageScore: averageScore,
+            meanScore: meanScore,
+            popularity: popularity,
+            isLocked: isLocked,
+            trending: trending,
+            favourites: favourites,
+            tags: _tags?.build(),
+            characters: _characters?.build(),
+            staff: _staff?.build(),
+          );
     } catch (_) {
       late String _$failedField;
       try {
@@ -971,8 +1148,11 @@ class AnilistMediaBuilder
         _$failedField = 'staff';
         _staff?.build();
       } catch (e) {
-        throw new BuiltValueNestedFieldError(
-            'AnilistMedia', _$failedField, e.toString());
+        throw BuiltValueNestedFieldError(
+          r'AnilistMedia',
+          _$failedField,
+          e.toString(),
+        );
       }
       rethrow;
     }
@@ -981,4 +1161,4 @@ class AnilistMediaBuilder
   }
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

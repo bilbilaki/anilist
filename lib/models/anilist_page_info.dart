@@ -22,7 +22,7 @@ abstract class AnilistPageInfo
       _$AnilistPageInfo;
 
   static const FullType specifiedType =
-      const FullType(BuiltList, const [const FullType(AnilistPageInfo)]);
+      FullType(BuiltList, [FullType(AnilistPageInfo)]);
   static String jsonListString(BuiltList<AnilistPageInfo> list) =>
       jsonEncode(serializers.serialize(list, specifiedType: specifiedType));
 

@@ -6,8 +6,7 @@ part of 'anilist_image.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<AnilistImage> _$anilistImageSerializer =
-    new _$AnilistImageSerializer();
+Serializer<AnilistImage> _$anilistImageSerializer = _$AnilistImageSerializer();
 
 class _$AnilistImageSerializer implements StructuredSerializer<AnilistImage> {
   @override
@@ -16,68 +15,93 @@ class _$AnilistImageSerializer implements StructuredSerializer<AnilistImage> {
   final String wireName = 'AnilistImage';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, AnilistImage object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    AnilistImage object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[];
     Object? value;
     value = object.extraLarge;
     if (value != null) {
       result
         ..add('extraLarge')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.large;
     if (value != null) {
       result
         ..add('large')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.medium;
     if (value != null) {
       result
         ..add('medium')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.color;
     if (value != null) {
       result
         ..add('color')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     return result;
   }
 
   @override
   AnilistImage deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AnilistImageBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AnilistImageBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
-      final key = iterator.current as String;
+      final key = iterator.current! as String;
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
         case 'extraLarge':
-          result.extraLarge = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.extraLarge =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'large':
-          result.large = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.large =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'medium':
-          result.medium = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.medium =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'color':
-          result.color = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.color =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
       }
     }
@@ -97,17 +121,16 @@ class _$AnilistImage extends AnilistImage {
   final String? color;
 
   factory _$AnilistImage([void Function(AnilistImageBuilder)? updates]) =>
-      (new AnilistImageBuilder()..update(updates)).build();
+      (AnilistImageBuilder()..update(updates))._build();
 
   _$AnilistImage._({this.extraLarge, this.large, this.medium, this.color})
-      : super._();
-
+    : super._();
   @override
   AnilistImage rebuild(void Function(AnilistImageBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  AnilistImageBuilder toBuilder() => new AnilistImageBuilder()..replace(this);
+  AnilistImageBuilder toBuilder() => AnilistImageBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -121,14 +144,18 @@ class _$AnilistImage extends AnilistImage {
 
   @override
   int get hashCode {
-    return $jf($jc(
-        $jc($jc($jc(0, extraLarge.hashCode), large.hashCode), medium.hashCode),
-        color.hashCode));
+    var _$hash = 0;
+    _$hash = $jc(_$hash, extraLarge.hashCode);
+    _$hash = $jc(_$hash, large.hashCode);
+    _$hash = $jc(_$hash, medium.hashCode);
+    _$hash = $jc(_$hash, color.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
   }
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper('AnilistImage')
+    return (newBuiltValueToStringHelper(r'AnilistImage')
           ..add('extraLarge', extraLarge)
           ..add('large', large)
           ..add('medium', medium)
@@ -173,7 +200,6 @@ class AnilistImageBuilder
 
   @override
   void replace(AnilistImage other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$AnilistImage;
   }
 
@@ -183,13 +209,20 @@ class AnilistImageBuilder
   }
 
   @override
-  _$AnilistImage build() {
-    final _$result = _$v ??
-        new _$AnilistImage._(
-            extraLarge: extraLarge, large: large, medium: medium, color: color);
+  AnilistImage build() => _build();
+
+  _$AnilistImage _build() {
+    final _$result =
+        _$v ??
+        _$AnilistImage._(
+          extraLarge: extraLarge,
+          large: large,
+          medium: medium,
+          color: color,
+        );
     replace(_$result);
     return _$result;
   }
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

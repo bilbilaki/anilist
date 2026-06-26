@@ -8,7 +8,7 @@ class AnilistCharacterSelect extends AnilistSelect {
     'last': null,
     'full': null,
     'native': null,
-    'alternative': null
+    'alternative': null,
   };
 
   static const Map<String, dynamic> argumentImage = {
@@ -27,13 +27,17 @@ class AnilistCharacterSelect extends AnilistSelect {
     ''';
   }
 
+  @override
   String queryElements(Map<String, dynamic> arguments) {
-    return arguments.keys.map((k) {
-      if (arguments[k] != null) {
-        return '$k {${queryElements(arguments[k])}}';
-      } else
-        return k;
-    }).join(',');
+    return arguments.keys
+        .map((k) {
+          if (arguments[k] != null) {
+            return '$k {${queryElements(arguments[k])}}';
+          } else {
+            return k;
+          }
+        })
+        .join(',');
   }
 
   void withName() => add('name', subArguments: argumentName);
@@ -63,4 +67,22 @@ class AnilistCharacterSelect extends AnilistSelect {
 
   void withFavourites() => add('favourites');
   void withoutFavourites() => remove('favourites');
+  void withAge() => add('age');
+  void withoutAge() => remove('age');
+  void withBloodType() => add('bloodType');
+  void withoutBloodType() => remove('bloodType');
+  void withGender() => add('gender');
+  void withoutGender() => remove('gender');
+  void withWebsite() => add('website');
+  void withoutWebsite() => remove("website");
+  void withModNote() => add('modNotes');
+  void withoutModNote() => remove('modNotes');
+  void withDayOfBirth() => add('dayOfBirth');
+  void withoutDayOfBirth() => remove('dayOfBirth');
+
+  void queryIsBirthday(bool isBirthday) => addWhereArgument('isBirthday', isBirthday);
+  void queryId(int id) => addWhereArgument('id', id);
+  void queryIdIn(List<int> ids) => addWhereArgument('id_in', ids);
+  void queryIdNotIn(List<int> ids) => addWhereArgument('id_not_in', ids);
+  void sort(List<AnilistCharacterSort> sorts) => addWhereArgument('sort', sorts);
 }

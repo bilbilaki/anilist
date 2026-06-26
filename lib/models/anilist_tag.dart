@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:anilist/serializers.dart';
+import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -18,4 +22,14 @@ abstract class AnilistTag implements Built<AnilistTag, AnilistTagBuilder> {
   AnilistTag._();
 
   factory AnilistTag([void Function(AnilistTagBuilder) updates]) = _$AnilistTag;
+
+  static const FullType specifiedType = FullType(BuiltList, [FullType(AnilistTag)]);
+  static String jsonListString(BuiltList<AnilistTag> list) =>
+      jsonEncode(serializers.serialize(list, specifiedType: specifiedType));
+  static BuiltList<AnilistTag> fromJsonList(List<dynamic> json) =>
+      serializers.deserialize(json, specifiedType: specifiedType) as BuiltList<AnilistTag>;
+  static AnilistTag fromJson(Map<String, dynamic> json) =>
+      serializers.deserialize(json, specifiedType: FullType(AnilistTag)) as AnilistTag;
+  static String toJson(AnilistTag obj) =>
+      serializers.serialize(obj, specifiedType: FullType(AnilistTag)) as String;
 }

@@ -9,53 +9,66 @@ part of 'anilist_media_sort.dart';
 const AnilistMediaSort _$id = const AnilistMediaSort._('ID');
 const AnilistMediaSort _$iddesc = const AnilistMediaSort._('ID_DESC');
 const AnilistMediaSort _$titleromaji = const AnilistMediaSort._('TITLE_ROMAJI');
-const AnilistMediaSort _$titleromajidesc =
-    const AnilistMediaSort._('TITLE_ROMAJI_DESC');
-const AnilistMediaSort _$titleenglish =
-    const AnilistMediaSort._('TITLE_ENGLISH');
-const AnilistMediaSort _$titleenglishdesc =
-    const AnilistMediaSort._('TITLE_ENGLISH_DESC');
+const AnilistMediaSort _$titleromajidesc = const AnilistMediaSort._(
+  'TITLE_ROMAJI_DESC',
+);
+const AnilistMediaSort _$titleenglish = const AnilistMediaSort._(
+  'TITLE_ENGLISH',
+);
+const AnilistMediaSort _$titleenglishdesc = const AnilistMediaSort._(
+  'TITLE_ENGLISH_DESC',
+);
 const AnilistMediaSort _$titlenative = const AnilistMediaSort._('TITLE_NATIVE');
-const AnilistMediaSort _$titlenativedesc =
-    const AnilistMediaSort._('TITLE_NATIVE_DESC');
+const AnilistMediaSort _$titlenativedesc = const AnilistMediaSort._(
+  'TITLE_NATIVE_DESC',
+);
 const AnilistMediaSort _$type = const AnilistMediaSort._('TYPE');
 const AnilistMediaSort _$typedesc = const AnilistMediaSort._('TYPE_DESC');
 const AnilistMediaSort _$format = const AnilistMediaSort._('FORMAT');
 const AnilistMediaSort _$formatdesc = const AnilistMediaSort._('FORMAT_DESC');
 const AnilistMediaSort _$startdate = const AnilistMediaSort._('START_DATE');
-const AnilistMediaSort _$startdatedesc =
-    const AnilistMediaSort._('START_DATE_DESC');
+const AnilistMediaSort _$startdatedesc = const AnilistMediaSort._(
+  'START_DATE_DESC',
+);
 const AnilistMediaSort _$enddate = const AnilistMediaSort._('END_DATE');
-const AnilistMediaSort _$enddatedesc =
-    const AnilistMediaSort._('END_DATE_DESC');
+const AnilistMediaSort _$enddatedesc = const AnilistMediaSort._(
+  'END_DATE_DESC',
+);
 const AnilistMediaSort _$score = const AnilistMediaSort._('SCORE');
 const AnilistMediaSort _$scoredesc = const AnilistMediaSort._('SCORE_DESC');
 const AnilistMediaSort _$popularity = const AnilistMediaSort._('POPULARITY');
-const AnilistMediaSort _$popularitydesc =
-    const AnilistMediaSort._('POPULARITY_DESC');
+const AnilistMediaSort _$popularitydesc = const AnilistMediaSort._(
+  'POPULARITY_DESC',
+);
 const AnilistMediaSort _$trending = const AnilistMediaSort._('TRENDING');
-const AnilistMediaSort _$trendingdesc =
-    const AnilistMediaSort._('TRENDING_DESC');
+const AnilistMediaSort _$trendingdesc = const AnilistMediaSort._(
+  'TRENDING_DESC',
+);
 const AnilistMediaSort _$episodes = const AnilistMediaSort._('EPISODES');
-const AnilistMediaSort _$episodesdesc =
-    const AnilistMediaSort._('EPISODES_DESC');
+const AnilistMediaSort _$episodesdesc = const AnilistMediaSort._(
+  'EPISODES_DESC',
+);
 const AnilistMediaSort _$duration = const AnilistMediaSort._('DURATION');
-const AnilistMediaSort _$durationdesc =
-    const AnilistMediaSort._('DURATION_DESC');
+const AnilistMediaSort _$durationdesc = const AnilistMediaSort._(
+  'DURATION_DESC',
+);
 const AnilistMediaSort _$status = const AnilistMediaSort._('STATUS');
 const AnilistMediaSort _$statusdesc = const AnilistMediaSort._('STATUS_DESC');
 const AnilistMediaSort _$chapters = const AnilistMediaSort._('CHAPTERS');
-const AnilistMediaSort _$chaptersdesc =
-    const AnilistMediaSort._('CHAPTERS_DESC');
+const AnilistMediaSort _$chaptersdesc = const AnilistMediaSort._(
+  'CHAPTERS_DESC',
+);
 const AnilistMediaSort _$vplumes = const AnilistMediaSort._('VOLUMES');
 const AnilistMediaSort _$vplumesdesc = const AnilistMediaSort._('VOLUMES_DESC');
 const AnilistMediaSort _$updatedat = const AnilistMediaSort._('UPDATED_AT');
-const AnilistMediaSort _$updatedatdesc =
-    const AnilistMediaSort._('UPDATED_AT_DESC');
+const AnilistMediaSort _$updatedatdesc = const AnilistMediaSort._(
+  'UPDATED_AT_DESC',
+);
 const AnilistMediaSort _$searchmatch = const AnilistMediaSort._('SEARCH_MATCH');
 const AnilistMediaSort _$favourites = const AnilistMediaSort._('FAVOURITES');
-const AnilistMediaSort _$favouritesdec =
-    const AnilistMediaSort._('FAVOURITES_DESC');
+const AnilistMediaSort _$favouritesdec = const AnilistMediaSort._(
+  'FAVOURITES_DESC',
+);
 
 AnilistMediaSort _$valueOf(String name) {
   switch (name) {
@@ -134,53 +147,53 @@ AnilistMediaSort _$valueOf(String name) {
     case 'FAVOURITES_DESC':
       return _$favouritesdec;
     default:
-      throw new ArgumentError(name);
+      throw ArgumentError(name);
   }
 }
 
 final BuiltSet<AnilistMediaSort> _$values =
-    new BuiltSet<AnilistMediaSort>(const <AnilistMediaSort>[
-  _$id,
-  _$iddesc,
-  _$titleromaji,
-  _$titleromajidesc,
-  _$titleenglish,
-  _$titleenglishdesc,
-  _$titlenative,
-  _$titlenativedesc,
-  _$type,
-  _$typedesc,
-  _$format,
-  _$formatdesc,
-  _$startdate,
-  _$startdatedesc,
-  _$enddate,
-  _$enddatedesc,
-  _$score,
-  _$scoredesc,
-  _$popularity,
-  _$popularitydesc,
-  _$trending,
-  _$trendingdesc,
-  _$episodes,
-  _$episodesdesc,
-  _$duration,
-  _$durationdesc,
-  _$status,
-  _$statusdesc,
-  _$chapters,
-  _$chaptersdesc,
-  _$vplumes,
-  _$vplumesdesc,
-  _$updatedat,
-  _$updatedatdesc,
-  _$searchmatch,
-  _$favourites,
-  _$favouritesdec,
-]);
+    BuiltSet<AnilistMediaSort>(const <AnilistMediaSort>[
+      _$id,
+      _$iddesc,
+      _$titleromaji,
+      _$titleromajidesc,
+      _$titleenglish,
+      _$titleenglishdesc,
+      _$titlenative,
+      _$titlenativedesc,
+      _$type,
+      _$typedesc,
+      _$format,
+      _$formatdesc,
+      _$startdate,
+      _$startdatedesc,
+      _$enddate,
+      _$enddatedesc,
+      _$score,
+      _$scoredesc,
+      _$popularity,
+      _$popularitydesc,
+      _$trending,
+      _$trendingdesc,
+      _$episodes,
+      _$episodesdesc,
+      _$duration,
+      _$durationdesc,
+      _$status,
+      _$statusdesc,
+      _$chapters,
+      _$chaptersdesc,
+      _$vplumes,
+      _$vplumesdesc,
+      _$updatedat,
+      _$updatedatdesc,
+      _$searchmatch,
+      _$favourites,
+      _$favouritesdec,
+    ]);
 
 Serializer<AnilistMediaSort> _$anilistMediaSortSerializer =
-    new _$AnilistMediaSortSerializer();
+    _$AnilistMediaSortSerializer();
 
 class _$AnilistMediaSortSerializer
     implements PrimitiveSerializer<AnilistMediaSort> {
@@ -190,14 +203,18 @@ class _$AnilistMediaSortSerializer
   final String wireName = 'AnilistMediaSort';
 
   @override
-  Object serialize(Serializers serializers, AnilistMediaSort object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
+  Object serialize(
+    Serializers serializers,
+    AnilistMediaSort object, {
+    FullType specifiedType = FullType.unspecified,
+  }) => object.name;
 
   @override
-  AnilistMediaSort deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      AnilistMediaSort.valueOf(serialized as String);
+  AnilistMediaSort deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) => AnilistMediaSort.valueOf(serialized as String);
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

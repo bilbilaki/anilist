@@ -6,7 +6,7 @@ part of 'anilist_tag.dart';
 // BuiltValueGenerator
 // **************************************************************************
 
-Serializer<AnilistTag> _$anilistTagSerializer = new _$AnilistTagSerializer();
+Serializer<AnilistTag> _$anilistTagSerializer = _$AnilistTagSerializer();
 
 class _$AnilistTagSerializer implements StructuredSerializer<AnilistTag> {
   @override
@@ -15,8 +15,11 @@ class _$AnilistTagSerializer implements StructuredSerializer<AnilistTag> {
   final String wireName = 'AnilistTag';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, AnilistTag object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    AnilistTag object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[];
     Object? value;
     value = object.id;
@@ -29,22 +32,25 @@ class _$AnilistTagSerializer implements StructuredSerializer<AnilistTag> {
     if (value != null) {
       result
         ..add('name')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.description;
     if (value != null) {
       result
         ..add('description')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.category;
     if (value != null) {
       result
         ..add('category')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
     }
     value = object.rank;
     if (value != null) {
@@ -57,67 +63,99 @@ class _$AnilistTagSerializer implements StructuredSerializer<AnilistTag> {
       result
         ..add('isGeneralSpoiler')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
+          serializers.serialize(value, specifiedType: const FullType(bool)),
+        );
     }
     value = object.isMediaSpoiler;
     if (value != null) {
       result
         ..add('isMediaSpoiler')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
+          serializers.serialize(value, specifiedType: const FullType(bool)),
+        );
     }
     value = object.isAdult;
     if (value != null) {
       result
         ..add('isAdult')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
+          serializers.serialize(value, specifiedType: const FullType(bool)),
+        );
     }
     return result;
   }
 
   @override
-  AnilistTag deserialize(Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AnilistTagBuilder();
+  AnilistTag deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AnilistTagBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
-      final key = iterator.current as String;
+      final key = iterator.current! as String;
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
         case 'id':
-          result.id = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.id =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'name':
-          result.name = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.name =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'description':
-          result.description = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.description =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'category':
-          result.category = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String;
+          result.category =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
           break;
         case 'rank':
-          result.rank = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.rank =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'isGeneralSpoiler':
-          result.isGeneralSpoiler = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool;
+          result.isGeneralSpoiler =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )
+                  as bool?;
           break;
         case 'isMediaSpoiler':
-          result.isMediaSpoiler = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool;
+          result.isMediaSpoiler =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )
+                  as bool?;
           break;
         case 'isAdult':
-          result.isAdult = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool;
+          result.isAdult =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )
+                  as bool?;
           break;
       }
     }
@@ -145,25 +183,24 @@ class _$AnilistTag extends AnilistTag {
   final bool? isAdult;
 
   factory _$AnilistTag([void Function(AnilistTagBuilder)? updates]) =>
-      (new AnilistTagBuilder()..update(updates)).build();
+      (AnilistTagBuilder()..update(updates))._build();
 
-  _$AnilistTag._(
-      {this.id,
-      this.name,
-      this.description,
-      this.category,
-      this.rank,
-      this.isGeneralSpoiler,
-      this.isMediaSpoiler,
-      this.isAdult})
-      : super._();
-
+  _$AnilistTag._({
+    this.id,
+    this.name,
+    this.description,
+    this.category,
+    this.rank,
+    this.isGeneralSpoiler,
+    this.isMediaSpoiler,
+    this.isAdult,
+  }) : super._();
   @override
   AnilistTag rebuild(void Function(AnilistTagBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  AnilistTagBuilder toBuilder() => new AnilistTagBuilder()..replace(this);
+  AnilistTagBuilder toBuilder() => AnilistTagBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -181,23 +218,22 @@ class _$AnilistTag extends AnilistTag {
 
   @override
   int get hashCode {
-    return $jf($jc(
-        $jc(
-            $jc(
-                $jc(
-                    $jc(
-                        $jc($jc($jc(0, id.hashCode), name.hashCode),
-                            description.hashCode),
-                        category.hashCode),
-                    rank.hashCode),
-                isGeneralSpoiler.hashCode),
-            isMediaSpoiler.hashCode),
-        isAdult.hashCode));
+    var _$hash = 0;
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, description.hashCode);
+    _$hash = $jc(_$hash, category.hashCode);
+    _$hash = $jc(_$hash, rank.hashCode);
+    _$hash = $jc(_$hash, isGeneralSpoiler.hashCode);
+    _$hash = $jc(_$hash, isMediaSpoiler.hashCode);
+    _$hash = $jc(_$hash, isAdult.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
   }
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper('AnilistTag')
+    return (newBuiltValueToStringHelper(r'AnilistTag')
           ..add('id', id)
           ..add('name', name)
           ..add('description', description)
@@ -267,7 +303,6 @@ class AnilistTagBuilder implements Builder<AnilistTag, AnilistTagBuilder> {
 
   @override
   void replace(AnilistTag other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$AnilistTag;
   }
 
@@ -277,20 +312,24 @@ class AnilistTagBuilder implements Builder<AnilistTag, AnilistTagBuilder> {
   }
 
   @override
-  _$AnilistTag build() {
-    final _$result = _$v ??
-        new _$AnilistTag._(
-            id: id,
-            name: name,
-            description: description,
-            category: category,
-            rank: rank,
-            isGeneralSpoiler: isGeneralSpoiler,
-            isMediaSpoiler: isMediaSpoiler,
-            isAdult: isAdult);
+  AnilistTag build() => _build();
+
+  _$AnilistTag _build() {
+    final _$result =
+        _$v ??
+        _$AnilistTag._(
+          id: id,
+          name: name,
+          description: description,
+          category: category,
+          rank: rank,
+          isGeneralSpoiler: isGeneralSpoiler,
+          isMediaSpoiler: isMediaSpoiler,
+          isAdult: isAdult,
+        );
     replace(_$result);
     return _$result;
   }
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

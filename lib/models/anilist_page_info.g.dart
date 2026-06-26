@@ -7,7 +7,7 @@ part of 'anilist_page_info.dart';
 // **************************************************************************
 
 Serializer<AnilistPageInfo> _$anilistPageInfoSerializer =
-    new _$AnilistPageInfoSerializer();
+    _$AnilistPageInfoSerializer();
 
 class _$AnilistPageInfoSerializer
     implements StructuredSerializer<AnilistPageInfo> {
@@ -17,8 +17,11 @@ class _$AnilistPageInfoSerializer
   final String wireName = 'AnilistPageInfo';
 
   @override
-  Iterable<Object?> serialize(Serializers serializers, AnilistPageInfo object,
-      {FullType specifiedType = FullType.unspecified}) {
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    AnilistPageInfo object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
     final result = <Object?>[];
     Object? value;
     value = object.total;
@@ -50,42 +53,53 @@ class _$AnilistPageInfoSerializer
       result
         ..add('hasNextPage')
         ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
+          serializers.serialize(value, specifiedType: const FullType(bool)),
+        );
     }
     return result;
   }
 
   @override
   AnilistPageInfo deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new AnilistPageInfoBuilder();
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = AnilistPageInfoBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
-      final key = iterator.current as String;
+      final key = iterator.current! as String;
       iterator.moveNext();
       final Object? value = iterator.current;
       switch (key) {
         case 'total':
-          result.total = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.total =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'perPage':
-          result.perPage = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.perPage =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'currentPage':
-          result.currentPage = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.currentPage =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'lastPage':
-          result.lastPage = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int;
+          result.lastPage =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
         case 'hasNextPage':
-          result.hasNextPage = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool;
+          result.hasNextPage =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(bool),
+                  )
+                  as bool?;
           break;
       }
     }
@@ -107,23 +121,21 @@ class _$AnilistPageInfo extends AnilistPageInfo {
   final bool? hasNextPage;
 
   factory _$AnilistPageInfo([void Function(AnilistPageInfoBuilder)? updates]) =>
-      (new AnilistPageInfoBuilder()..update(updates)).build();
+      (AnilistPageInfoBuilder()..update(updates))._build();
 
-  _$AnilistPageInfo._(
-      {this.total,
-      this.perPage,
-      this.currentPage,
-      this.lastPage,
-      this.hasNextPage})
-      : super._();
-
+  _$AnilistPageInfo._({
+    this.total,
+    this.perPage,
+    this.currentPage,
+    this.lastPage,
+    this.hasNextPage,
+  }) : super._();
   @override
   AnilistPageInfo rebuild(void Function(AnilistPageInfoBuilder) updates) =>
       (toBuilder()..update(updates)).build();
 
   @override
-  AnilistPageInfoBuilder toBuilder() =>
-      new AnilistPageInfoBuilder()..replace(this);
+  AnilistPageInfoBuilder toBuilder() => AnilistPageInfoBuilder()..replace(this);
 
   @override
   bool operator ==(Object other) {
@@ -138,17 +150,19 @@ class _$AnilistPageInfo extends AnilistPageInfo {
 
   @override
   int get hashCode {
-    return $jf($jc(
-        $jc(
-            $jc($jc($jc(0, total.hashCode), perPage.hashCode),
-                currentPage.hashCode),
-            lastPage.hashCode),
-        hasNextPage.hashCode));
+    var _$hash = 0;
+    _$hash = $jc(_$hash, total.hashCode);
+    _$hash = $jc(_$hash, perPage.hashCode);
+    _$hash = $jc(_$hash, currentPage.hashCode);
+    _$hash = $jc(_$hash, lastPage.hashCode);
+    _$hash = $jc(_$hash, hasNextPage.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
   }
 
   @override
   String toString() {
-    return (newBuiltValueToStringHelper('AnilistPageInfo')
+    return (newBuiltValueToStringHelper(r'AnilistPageInfo')
           ..add('total', total)
           ..add('perPage', perPage)
           ..add('currentPage', currentPage)
@@ -199,7 +213,6 @@ class AnilistPageInfoBuilder
 
   @override
   void replace(AnilistPageInfo other) {
-    ArgumentError.checkNotNull(other, 'other');
     _$v = other as _$AnilistPageInfo;
   }
 
@@ -209,17 +222,21 @@ class AnilistPageInfoBuilder
   }
 
   @override
-  _$AnilistPageInfo build() {
-    final _$result = _$v ??
-        new _$AnilistPageInfo._(
-            total: total,
-            perPage: perPage,
-            currentPage: currentPage,
-            lastPage: lastPage,
-            hasNextPage: hasNextPage);
+  AnilistPageInfo build() => _build();
+
+  _$AnilistPageInfo _build() {
+    final _$result =
+        _$v ??
+        _$AnilistPageInfo._(
+          total: total,
+          perPage: perPage,
+          currentPage: currentPage,
+          lastPage: lastPage,
+          hasNextPage: hasNextPage,
+        );
     replace(_$result);
     return _$result;
   }
 }
 
-// ignore_for_file: always_put_control_body_on_new_line,always_specify_types,annotate_overrides,avoid_annotating_with_dynamic,avoid_as,avoid_catches_without_on_clauses,avoid_returning_this,lines_longer_than_80_chars,omit_local_variable_types,prefer_expression_function_bodies,sort_constructors_first,test_types_in_equals,unnecessary_const,unnecessary_new
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

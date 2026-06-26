@@ -1,0 +1,36 @@
+import 'package:anilist/anilist_request.dart';
+import 'package:anilist/anilist_utils.dart';
+import 'package:dio/dio.dart';
+
+import 'models/models.dart';
+
+class AnilistReviewRequest extends AnilistReviewSelect
+    with AnilistRequest<AnilistReview> {
+  AnilistReviewRequest({Dio? client}) {
+    if (client != null) this.client = client;
+    arguments['id'] = null;
+  }
+  AnilistReviewRequest.fromArguments(Map<String, dynamic> withArguments) {
+    super.arguments = withArguments;
+  }
+
+  AnilistReviewRequest copy() {
+    var newArgs = Map<String, dynamic>.from(arguments);
+    return AnilistReviewRequest.fromArguments(newArgs);
+  }
+
+  Future<AnilistReview> byId(int id) async {
+    var response = await client.post('', data: {
+      "query": query,
+      "variables": {'id': id}
+    });
+    checkGraphQLErrors(response.data);
+    var data = response.data['data']?['Review'];
+    if (data == null) throw AnilistGraphQLError('Review not found');
+    return AnilistReview.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  Future<AnilistQueryResult<AnilistReview>> list(int perPage, int page) async {
+    return listRequest(perPage, page);
+  }
+}
