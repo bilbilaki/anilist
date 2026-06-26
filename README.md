@@ -1,119 +1,180 @@
 # anilist
 
-Unofficial AniList GraphQL API. Quick and easy request and fields selection with cascade operations.
+Unofficial [AniList](https://anilist.co) GraphQL API client for Dart/Flutter.
+
+Fluent field selection, cascade subqueries, filters, and pagination with minimal boilerplate.
+
+## Features
+
+- Strongly-typed models (built_value)
+- Builder-style field selection (`withTitle()`, `withGenres()`)
+- Nested sub-queries for characters, staff, media lists, etc.
+- `byId(id)` and paginated `list(perPage, page)`
+- Rich filter methods (`querySearch`, `queryGenres`, `sort`, type-specific queries)
+- Inspect generated GraphQL via `.query` / `.whereQuery`
+- Custom Dio client support
+- Covers Media, Characters, Staff, Users, Studios, Reviews, Activities, Recommendations, MediaLists, Airing, Trends, and more
 
 ## Installation
 
-Add `secure_application` as a dependency in your pubspec.yaml file ([what?](https://pub.dev/packages/anilist#-installing-tab-)).
+```yaml
+dependencies:
+  anilist: ^0.0.1
+```
 
 ## Import
 
-Import secure_application:
 ```dart
-import 'package:package:anilist/anilist.dart';
+import 'package:anilist/anilist.dart';
 ```
 
 ## Usage
 
-Easy!
-
-You can get by id or do a search for media, character, staff; Subrequest characters in a media...
-
-No everything is implemented yet. If you need something open an issue and i will add it
-
-### request a media
-```dart
-final charSelect = AnilistCharacterSelect();
-    charSelect..withNameFull();
-    final staffSelect = AnilistStaffSelect();
-    staffSelect..withNameFull();
-    final request = AnilistMediaRequest();
-    request
-      ..withIdMal()
-      ..withTitle()
-      ..withType()
-      ..withFormat()
-      ..withIdMal()
-      ..withStatus()
-      ..withDescription()
-      ..withStartDate()
-      ..withEndDate()
-      ..withSeason()
-      ..withCountryOfOrigin()
-      ..withIsLicensed()
-      ..withSource()
-      ..withHashtag()
-      ..withTrailer()
-      ..withUpdatedAt()
-      ..withCoverImage()
-      ..withBannerImage()
-      ..withGenres()
-      ..withSynonyms()
-      ..withMeanScore()
-      ..withAverageScore()
-      ..withPopularity()
-      ..withIsLocked()
-      ..withFavourites()
-      ..withTrending()
-      ..withTagsId()
-      ..withTagsName()
-      ..withCharcters(AnilistSubquery(charSelect, perPage: 5))
-      ..withStaff(AnilistSubquery(staffSelect, perPage: 5));
-    var media = await request.byId(53390);
-    print(request.query);
-    print(media);
-
-    expect(media.id, equals(53390));
-    expect(media.idMal, equals(23390));
-    expect(media.title.english, equals('Attack on Titan'));
-    expect(media.title.romaji, equals('Shingeki no Kyojin'));
-    expect(media.type, equals(AnilistMediaType.MANGA));
-    expect(media.format, equals(AnilistMediaFormat.MANGA));
-    expect(media.status, equals(AnilistMediaStatus.RELEASING));
-    expect(media.description, isA<String>());
-    expect(media.startDate.fuzzyDate, equals(DateTime(2009, 9, 9)));
-    expect(media.endDate.fuzzyDate, isNull);
-    expect(media.endDate.isEmpty, isTrue);
-    expect(media.season, isNull);
-    expect(media.countryOfOrigin, equals('JP'));
-    expect(media.isLicensed, isTrue);
-    expect(media.source, equals(AnilistMediaSource.ORIGINAL));
-    expect(media.updatedAt, greaterThanOrEqualTo(1589547714));
-    expect(media.coverImage.extraLarge, isNotNull);
-    expect(media.bannerImage, isNotNull);
-    expect(media.genres, hasLength(greaterThan(2)));
-    expect(media.synonyms, hasLength(greaterThan(2)));
-    expect(media.tags, hasLength(greaterThan(1)));
-    expect(media.tags.first.name, isNotNull);
-    expect(media.tags.first.description, isNull);
-    expect(media.characters.nodes, hasLength(5));
-    expect(media.characters.nodes.first.name.full, isA<String>());
-    expect(media.staff.nodes, hasLength(1));
-    expect(media.staff.nodes.first.name.full, isA<String>());
-```
-
-### Request a character
+### Single entity by ID
 
 ```dart
-    final request = AnilistMediaRequest();
-    request..withGenres();
-    request
-      ..querySearch('attack')
-      ..queryGenres(['comedy', 'action']);
+final request = AnilistMediaRequest()
+  ..withTitle()
+  ..withCoverImage()
+  ..withGenres()
+  ..withStatus();
 
-    var result = await request.list(1, 1);
-
-    expect(result.results, hasLength(1));
-    expect(result.results.first.genres, contains('Comedy'));
-    expect(result.results.first.genres, contains('Action'));
+final media = await request.byId(16498); // Attack on Titan (anime)
+print(media.title?.english);
+print(media.coverImage?.large);
+print(request.query); // the generated GraphQL query
 ```
 
-### Request a staff
+### Search / paginated list
 
 ```dart
-    final request = AnilistStaffRequest();
-    request..withName();
-    var staff = await request.byId(106705);
-    expect(staff.name.first, equals('Hajime'));
-    print(staff);
+final request = AnilistMediaRequest()
+  ..withTitle()
+  ..withType();
+
+request
+  ..querySearch('attack on titan')
+  ..queryType(AnilistMediaType.ANIME);
+
+final result = await request.list(10, 1);
+
+for (final m in result.results ?? []) {
+  print(m.title?.english);
+}
+print(result.pageInfo?.hasNextPage);
 ```
+
+### Sub-queries (characters & staff inside media)
+
+```dart
+final charSelect = AnilistCharacterSelect()..withNameFull();
+final staffSelect = AnilistStaffSelect()..withNameFull();
+
+final request = AnilistMediaRequest()
+  ..withTitle()
+  ..withCharcters(AnilistSubquery(charSelect, perPage: 5))
+  ..withStaff(AnilistSubquery(staffSelect, perPage: 5));
+
+final media = await request.byId(53390);
+print(media.characters?.nodes?.first.name?.full);
+print(media.staff?.nodes?.first.name?.full);
+```
+
+### Character
+
+```dart
+final request = AnilistCharacterRequest()..withName()..withImage();
+final char = await request.byId(40881);
+print(char.name?.full);
+
+// search
+request..querySearch('Mikasa Ackerman');
+final results = await request.list(5, 1);
+```
+
+### Staff
+
+```dart
+final request = AnilistStaffRequest()
+  ..withName()
+  ..withImage();
+
+final staff = await request.byId(106705);
+print(staff.name?.first);
+
+request..querySearch('akira');
+final page = await request.list(20, 1);
+```
+
+### Other entities
+
+Most entities follow the same pattern:
+
+```dart
+// User
+await AnilistUserRequest()..withName()..byId(1);
+
+// Studio
+await AnilistStudioRequest()..withName()..byId(1);
+
+// Review, Recommendation, Activity, MediaList, MediaTrend, AiringSchedule, etc.
+```
+
+See `lib/anilist.dart` exports for the full list of `*Request` classes.
+
+### Filters & sorting
+
+```dart
+final req = AnilistMediaRequest()
+  ..withTitle()
+  ..querySearch('fullmetal')
+  ..queryGenres(['Action', 'Adventure'])
+  ..sort([AnilistMediaSort.POPULARITY_DESC]);
+
+final page = await req.list(20, 1);
+```
+
+Common filter helpers (available on the corresponding request):
+- `querySearch(String)`
+- `sort(List<SomeSort>)`
+- Type-specific: `queryType`, `queryStatus`, `querySeason`, `queryId_in`, range filters (`_greater`, `_lesser`), etc.
+
+### Inspecting queries
+
+```dart
+print(request.query);      // single-entity query
+print(request.whereQuery); // Page/list query with current filters
+```
+
+### Custom HTTP client
+
+```dart
+final customDio = Dio(BaseOptions(baseUrl: 'https://graphql.anilist.co'));
+final req = AnilistMediaRequest(client: customDio);
+
+// or globally
+setAnilistDio(customDio);
+```
+
+### Error handling
+
+GraphQL errors throw `AnilistGraphQLError`:
+
+```dart
+try {
+  await request.byId(999999999);
+} on AnilistGraphQLError catch (e) {
+  print(e.message);
+}
+```
+
+## Notes
+
+- `perPage` is automatically clamped to AniList's max of 50 for top-level Page queries.
+- Field selection is additive; use the corresponding `withoutXxx()` to remove.
+- Some advanced requests (Follows, Markdown, External Links, raw Collections) have slightly different surfaces — check their `*Select` / `*Request` classes.
+- This is an unofficial client. Respect AniList's rate limits.
+
+## Contributing
+
+Open an issue or PR if you need additional fields, queries, or entity support.
